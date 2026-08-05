@@ -1,0 +1,7 @@
+.git
+.env
+README.md
+Makefile
+.gitignore
+.dockerignore
+dashboards

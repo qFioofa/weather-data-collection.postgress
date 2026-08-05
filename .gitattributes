@@ -1,0 +1,16 @@
+* text=auto
+
+# Scripts stay LF everywhere (Linux/CI)
+*.sh text eol=lf
+Makefile text eol=lf
+
+*.py text
+*.sql text
+*.md text
+*.yml text
+*.yaml text
+Dockerfile text
+
+*.png binary
+*.jpg binary
+*.jpeg binary

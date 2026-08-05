@@ -1,0 +1,38 @@
+@startuml stack
+!include theme.puml
+
+title Технологический стек — слои
+
+package "СУБД и хранение" as L1 {
+  component "PostgreSQL 17" as pg
+  component "TimescaleDB\n(hypertable)" as ts
+  component "pg_cron" as cron
+  component "pgaudit" as aud
+  component "pgsql-http" as http
+}
+
+package "Схема и данные" as L2 {
+  component "SQL / PL/pgSQL" as sql
+  component "EAV-модель\nweather_param" as eav
+  component "RANGE-партиции" as prt
+  component "динамич. GENERIC VIEW" as vw
+}
+
+package "Автоматизация" as L3 {
+  component "Docker\npostgres:17.1" as dc
+  component "docker-entrypoint-initdb.d\n(auto-миграции)" as init
+  component "Makefile" as make
+}
+
+package "Аналитика и отчёты" as L4 {
+  component "Python 3.12" as py
+  component "pandas / numpy" as pd
+  component "seaborn" as sb
+  component "pg8000" as pg8
+}
+
+L1 --> L2
+L2 --> L3
+L3 --> L4
+
+@enduml

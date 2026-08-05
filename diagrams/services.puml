@@ -1,0 +1,22 @@
+@startuml services
+!include theme.puml
+
+skinparam nodesep 20
+skinparam ranksep 30
+
+title Сервисы и адреса
+
+node "weather-pg · PostgreSQL 17\n:5433 (Docker)" as pg
+node "open-meteo.com\nHTTPS :443" as mete
+node "Python-дашборд\nPGHOST 127.0.0.1" as dash
+node "psql (Makefile)\n:5433" as psql
+
+pg -[hidden]right-> mete
+mete -[hidden]right-> dash
+dash -[hidden]right-> psql
+
+pg --> mete : fetch_weather()
+dash --> pg : SELECT v_*
+psql --> pg : psql / migrate / seed
+
+@enduml

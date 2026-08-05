@@ -1,0 +1,5 @@
+pg8000
+pandas
+numpy
+matplotlib
+seaborn

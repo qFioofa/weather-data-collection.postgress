@@ -1,0 +1,66 @@
+' Общая тёмная тема проекта: единый шрифт, акценты teal/amber, тёмный канвас.
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #F5F7FA
+skinparam backgroundColor #0F131B
+skinparam shadowing false
+skinparam roundcorner 12
+
+skinparam arrowColor #8B97A8
+skinparam arrowFontColor #F5F7FA
+skinparam arrowFontSize 10
+skinparam arrowThickness 1.5
+
+skinparam actorStyle awesome
+skinparam actorBorderColor #FFB74D
+skinparam actorBackgroundColor #FFB74D
+skinparam actorFontColor #0F131B
+skinparam actorFontSize 13
+skinparam actorFontStyle bold
+
+skinparam node {
+  BackgroundColor #1E2430
+  BorderColor #4FC3F7
+  FontColor #F5F7FA
+}
+
+skinparam rectangle {
+  BackgroundColor #1E2430
+  BorderColor #4FC3F7
+  FontColor #F5F7FA
+}
+
+skinparam package {
+  BackgroundColor #161B26
+  RectangleBackgroundColor #0F131B
+  BorderColor #FFB74D
+  FontColor #F5F7FA
+  titleFontColor #FFB74D
+}
+
+skinparam component {
+  BackgroundColor #262F40
+  BorderColor #BA68C8
+  FontColor #F5F7FA
+}
+
+skinparam database {
+  BackgroundColor #1E2430
+  BorderColor #66BB6A
+  FontColor #F5F7FA
+  titleFontColor #66BB6A
+}
+
+skinparam class {
+  BackgroundColor #1E2430
+  BorderColor #66BB6A
+  FontColor #F5F7FA
+  AttributeFontColor #F5F7FA
+  HeaderBackgroundColor #262F40
+}
+
+skinparam note {
+  BackgroundColor #1B212E
+  BorderColor #FFB74D
+  FontColor #F5F7FA
+}

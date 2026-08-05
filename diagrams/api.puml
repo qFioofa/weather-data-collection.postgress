@@ -1,0 +1,72 @@
+@startuml api
+!include theme.puml
+skinparam classAttributeIconSize 0
+
+title Интерфейс: SQL-функции · VIEWS · pg_cron
+
+package "Процедуры" {
+  class "fetch_weather()" as F1 {
+    вызов open-meteo
+    INSERT в hypertable
+  }
+  class "move_to_history()" as F2 {
+    перенос < 30 мин
+  }
+  class "ensure_hist_partition\n(date)" as F3 {
+    создание партиции
+  }
+  class "create_param_view(code)" as F4 {
+    динамический CREATE VIEW
+  }
+  class "sync_param_views()" as F5 {
+    синк v_* каждые 5 мин
+  }
+}
+
+package "pg_cron" {
+  class "weather_fetch" as C1 {
+    */3 * * * *
+  }
+  class "weather_retention" as C2 {
+    * * * * *
+  }
+  class "weather_hist_partition" as C3 {
+    30 23 * * *
+  }
+  class "weather_view_sync" as C4 {
+    */5 * * * *
+  }
+}
+
+package "VIEW v_*" {
+  class "v_temperature_2m" as V1
+  class "v_relative_humidity_2m" as V2
+  class "v_rain" as V3
+  class "v_wind_speed_10m" as V4
+  class "v_wind_direction_10m" as V5
+}
+
+package "Аудит" {
+  class "роль auditor" as A1 {
+    NOLOGIN
+    INSERT/UPDATE/DELETE
+    SELECT
+  }
+}
+
+C1 --> F1 : вызывает
+C2 --> F2
+C3 --> F3
+C4 --> F5
+F5 --> F4 : создаёт
+F2 --> F3 : использует
+V1 --> F4
+V2 --> F4
+V3 --> F4
+V4 --> F4
+V5 --> F4
+
+note bottom of F1 : на каждый из 30 городов РФ
+note bottom of F2 : retention 30 мин → партиции
+
+@enduml

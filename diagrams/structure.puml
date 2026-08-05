@@ -1,0 +1,57 @@
+@startuml structure
+!include theme.puml
+!pragma layout smetana
+
+title Структура проекта: контур БД и аналитики
+
+package "sql" {
+
+  package "migrations" {
+    rectangle "001_reference_schema.sql\nНСИ (ru_city, ru_city_sight)" as m1
+    rectangle "002_measurements_schema.sql\nhypertable + функции + pg_cron" as m2
+    rectangle "003_retention_policy.sql\nистория + партиции" as m3
+    rectangle "004_views.sql\nавтогенерация VIEW" as m4
+    rectangle "005_indexes.sql\nBTree-индексы" as m5
+    rectangle "006_audit.sql\npgaudit + роль auditor" as m6
+  }
+
+  package "seed" {
+    rectangle "001_reference_cities.sql\n30 городов + гербы" as s1
+    rectangle "002_reference_sights.sql\nдостопримечательности" as s2
+    rectangle "003_measurements.sql\nпараметры + фикс" as s3
+    rectangle "gerbs/\nбинарные гербы" as s4
+  }
+
+  rectangle "verify/audit.sql\nсмоук аудита" as v1
+}
+
+package "postgres" {
+  rectangle "Dockerfile\n+расширения, healthcheck" as pf_doc
+  rectangle "init/00_init.sh\nавтоприменение" as pf_init
+}
+
+package "dashboards" {
+  rectangle "main.py\npg8000 → графики" as db_main
+  rectangle "requirements.txt" as db_req
+  rectangle "plots/" as db_plots
+}
+
+rectangle "Makefile" as root_mk
+rectangle ".env.example" as root_env
+
+pf_init --> m1
+pf_init --> m2
+pf_init --> m3
+pf_init --> m4
+pf_init --> m5
+pf_init --> m6
+pf_init --> s1
+pf_init --> s4
+pf_init --> v1
+root_mk --> pf_doc
+root_mk --> m1
+root_mk --> s1
+db_main --> v1
+m2 --> db_main
+
+@enduml

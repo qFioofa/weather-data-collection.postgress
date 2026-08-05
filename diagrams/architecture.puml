@@ -1,0 +1,41 @@
+@startuml architecture
+!include theme.puml
+
+title Архитектура: конвейер сбора и хранения погодных time-series
+
+actor "open-meteo.com\n(HTTPS 443)" as meteo
+
+node "weather-pg · PostgreSQL 17\n:5433" as pg {
+  package "инициализация" as init {
+    component "00_init.sh\nмиграции → сиды → проверка" as init_c
+  }
+  package "сбор · каждые 3 мин" as fetch {
+    component "fetch_weather()" as fw
+  }
+  package "retention · 30 мин" as ret {
+    component "move_to_history()" as mth
+  }
+  package "views · каждые 5 мин" as views {
+    component "sync_param_views()" as sv
+  }
+}
+
+database "оперативный слой\nweather_measurement\n(hypertable)" as op
+database "исторический слой\nweather_measurement_hist\n(партиции по дням)" as hist
+
+node "Python-дашборд\npandas + seaborn" as dash
+
+meteo --> fw : http_get()
+init_c --> fw : создаёт схемы
+fw --> op : INSERT
+mth --> op : DELETE
+mth --> hist : INSERT + партиции
+sv --> op
+sv --> hist
+op --> dash : SELECT v_*
+hist --> dash : SELECT v_*
+
+note bottom of mth : проактивное создание\nпартиции дня вперёд
+note bottom of sv : автогенерация VIEW v_*\nна каждый параметр
+
+@enduml
